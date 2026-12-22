@@ -1,0 +1,66 @@
+# learn-claude-code-java
+
+用 Java 复刻 Anthropic 官方教学项目 `learn-claude-code` 的 agent 实现。
+
+**组织方式**：每个课程是一个**独立、可运行的单文件 Java 程序**，并作为一个独立的 git 提交。这样既能看清每节课的增量（渐进性），也能随时回到任意一节课的完整代码，最终保留最终的完成版。课程之间**不抽取公共代码**——每个文件自带所需的全部逻辑。
+
+## 技术栈
+
+- JDK 21 + Gradle 9.8（Kotlin DSL，`build.gradle.kts`）
+- `com.anthropic:anthropic-java:3.26.0`（官方 Java SDK）
+- 默认模型 `MiniMax-M3.1-Flash`：国内可直连、教学成本低；换 DeepSeek / 混元等 Anthropic 兼容端点只改环境变量
+- JUnit 5（测试框架已配置，课程代码暂未使用）
+
+## 目录
+
+```
+.
+├── src/main/java/com/imzdong/agent/
+│   └── AgentLoop.java          # s01：agent loop + bash 工具
+├── lessons/
+│   └── s01/README.md           # 课程一说明
+├── build.gradle.kts
+├── settings.gradle.kts
+├── agent.md                    # 项目强制规则（依赖安全、提交前敏感信息检查）
+├── .env.example                # 环境变量模板（可提交）
+├── .env                        # 本地真实配置（不提交，自己创建）
+└── .githooks/pre-commit        # 提交前敏感信息扫描
+```
+
+## 快速开始
+
+```bash
+cp .env.example .env      # 然后编辑 .env，填入真实 key
+./gradlew run             # 交互式：s01 >> 输入问题，q 退出
+# 或一次性：./gradlew run --args="列出当前目录的文件"
+```
+
+`.env` 已被 `.gitignore` 忽略，不会进入仓库。
+
+## 环境变量
+
+读取顺序：**项目根目录 `.env` 优先，其次进程环境变量**。解析逻辑写在每节课自己的文件里，互不依赖。
+
+| 变量 | 作用 |
+|---|---|
+| `MODEL_ID` | 模型名，优先使用（对应 Python 课程） |
+| `ANTHROPIC_MODEL` | 模型名，兼容 s01 的旧写法 |
+| `ANTHROPIC_AUTH_TOKEN` | 订阅 Key（MiniMax 订阅方案用这个） |
+| `ANTHROPIC_API_KEY` | API Key（标准 Anthropic / MiniMax API Key 方案） |
+| `ANTHROPIC_BASE_URL` | 兼容端点地址；不填时代码默认 `https://api.minimax.cn/anthropic` |
+
+不设任何变量时默认模型为 `MiniMax-M3.1-Flash`、默认端点为 MiniMax 国内兼容地址。
+
+> **认证注意**：MiniMax / Anthropic 兼容端点要的是 `x-api-key` 头。Java SDK 3.26.0 的 `authToken()` / `apiKey()` 都发 `Authorization: Bearer`，会报 `401 invalid x-api-key`。课程代码因此显式设置 `x-api-key` 头（对应 Python 教材里「设了 base_url 就删掉 AUTH_TOKEN」的处理）。`ANTHROPIC_AUTH_TOKEN` 和 `ANTHROPIC_API_KEY` 二选一填即可，优先前者。
+
+## 课程列表
+
+- [s01 — Agent Loop（单工具 bash）](lessons/s01/README.md)
+
+后续课程会按同样方式追加：每节课一个独立 Java 文件 + 一个独立 README + 一个独立提交。
+
+## 项目约定
+
+- **依赖安全**：加依赖前必须检查直接和传递依赖的 CVE，发现漏洞先升级或用 BOM 提升传递依赖。见 `agent.md`。
+- **提交前检查**：`.githooks/pre-commit` 会扫描暂存区，拦截密钥、私钥、手机号、身份证号等敏感信息。克隆后执行 `git config core.hooksPath .githooks` 启用，不要用 `--no-verify` 绕过。
+- **运行安全**：`bash` 工具会执行模型生成的命令，教学时建议在隔离目录运行；课程一已内置危险命令拦截。

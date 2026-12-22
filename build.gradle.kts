@@ -1,0 +1,34 @@
+plugins {
+    id("java")
+    id("application")
+}
+
+group = "com.imzdong"
+version = "1.0-SNAPSHOT"
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation(platform("com.fasterxml.jackson:jackson-bom:2.21.10"))
+    implementation(platform("io.opentelemetry:opentelemetry-bom:1.69.1"))
+    implementation("com.anthropic:anthropic-java:3.26.0")
+
+    testImplementation(platform("org.junit:junit-bom:6.0.0"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+application {
+    mainClass = "com.imzdong.agent.AgentLoop"
+}
+
+// REPL 模式需要把终端输入透传给 Java 进程，否则 readLine() 立即返回 null
+tasks.named<JavaExec>("run") {
+    standardInput = System.`in`
+}
+
+tasks.test {
+    useJUnitPlatform()
+}

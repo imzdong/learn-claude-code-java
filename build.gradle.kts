@@ -54,6 +54,14 @@ tasks.register<JavaExec>("runS04") {
     standardInput = System.`in`
 }
 
+tasks.register<JavaExec>("runS05") {
+    group = "application"
+    description = "Run s05: TodoWrite"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.imzdong.agent.S05TodoWrite")
+    standardInput = System.`in`
+}
+
 tasks.test {
     useJUnitPlatform()
 }

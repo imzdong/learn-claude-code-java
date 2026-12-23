@@ -62,6 +62,14 @@ tasks.register<JavaExec>("runS05") {
     standardInput = System.`in`
 }
 
+tasks.register<JavaExec>("runS06") {
+    group = "application"
+    description = "Run s06: Subagent"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.imzdong.agent.S06Subagent")
+    standardInput = System.`in`
+}
+
 tasks.test {
     useJUnitPlatform()
 }

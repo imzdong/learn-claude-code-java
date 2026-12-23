@@ -29,12 +29,20 @@ tasks.named<JavaExec>("run") {
     standardInput = System.`in`
 }
 
-// 每节课一个独立入口：s02 用 ./gradlew runS02 启动
+// 每节课一个独立入口：如 ./gradlew runS02 / ./gradlew runS03
 tasks.register<JavaExec>("runS02") {
     group = "application"
     description = "Run s02: Tool Use"
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("com.imzdong.agent.S02ToolUse")
+    standardInput = System.`in`
+}
+
+tasks.register<JavaExec>("runS03") {
+    group = "application"
+    description = "Run s03: Permission System"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.imzdong.agent.S03Permission")
     standardInput = System.`in`
 }
 

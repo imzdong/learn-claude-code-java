@@ -17,10 +17,12 @@
 .
 ├── src/main/java/com/imzdong/agent/
 │   ├── AgentLoop.java          # s01：agent loop + bash 工具
-│   └── S02ToolUse.java         # s02：五个工具 + 分发表
+│   ├── S02ToolUse.java         # s02：五个工具 + 分发表
+│   └── S03Permission.java      # s03：三道权限关卡
 ├── lessons/
 │   ├── s01/README.md           # 课程一说明
-│   └── s02/README.md           # 课程二说明
+│   ├── s02/README.md           # 课程二说明
+│   └── s03/README.md           # 课程三说明
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── agent.md                    # 项目强制规则（依赖安全、提交前敏感信息检查）
@@ -35,6 +37,7 @@
 cp .env.example .env         # 然后编辑 .env，填入真实 key
 ./gradlew run                # s01 交互式：s01 >> 输入问题，q 退出
 ./gradlew runS02             # s02 交互式：s02 >> 输入问题，q 退出
+./gradlew runS03             # s03 交互式：s03 >> 输入问题，q 退出（含权限确认）
 # 一次性模式：./gradlew run --args="..." 或 ./gradlew runS02 --args="..."
 ```
 
@@ -60,6 +63,7 @@ cp .env.example .env         # 然后编辑 .env，填入真实 key
 
 - [s01 — Agent Loop（单工具 bash）](lessons/s01/README.md)
 - [s02 — Tool Use（五个工具 + 分发表）](lessons/s02/README.md)
+- [s03 — Permission System（三道权限关卡）](lessons/s03/README.md)
 
 后续课程会按同样方式追加：每节课一个独立 Java 文件 + 一个独立 README + 一个独立提交。
 

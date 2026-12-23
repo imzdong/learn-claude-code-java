@@ -16,9 +16,11 @@
 ```
 .
 ├── src/main/java/com/imzdong/agent/
-│   └── AgentLoop.java          # s01：agent loop + bash 工具
+│   ├── AgentLoop.java          # s01：agent loop + bash 工具
+│   └── S02ToolUse.java         # s02：五个工具 + 分发表
 ├── lessons/
-│   └── s01/README.md           # 课程一说明
+│   ├── s01/README.md           # 课程一说明
+│   └── s02/README.md           # 课程二说明
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── agent.md                    # 项目强制规则（依赖安全、提交前敏感信息检查）
@@ -30,9 +32,10 @@
 ## 快速开始
 
 ```bash
-cp .env.example .env      # 然后编辑 .env，填入真实 key
-./gradlew run             # 交互式：s01 >> 输入问题，q 退出
-# 或一次性：./gradlew run --args="列出当前目录的文件"
+cp .env.example .env         # 然后编辑 .env，填入真实 key
+./gradlew run                # s01 交互式：s01 >> 输入问题，q 退出
+./gradlew runS02             # s02 交互式：s02 >> 输入问题，q 退出
+# 一次性模式：./gradlew run --args="..." 或 ./gradlew runS02 --args="..."
 ```
 
 `.env` 已被 `.gitignore` 忽略，不会进入仓库。
@@ -56,6 +59,7 @@ cp .env.example .env      # 然后编辑 .env，填入真实 key
 ## 课程列表
 
 - [s01 — Agent Loop（单工具 bash）](lessons/s01/README.md)
+- [s02 — Tool Use（五个工具 + 分发表）](lessons/s02/README.md)
 
 后续课程会按同样方式追加：每节课一个独立 Java 文件 + 一个独立 README + 一个独立提交。
 

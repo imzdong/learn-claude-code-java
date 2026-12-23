@@ -46,6 +46,14 @@ tasks.register<JavaExec>("runS03") {
     standardInput = System.`in`
 }
 
+tasks.register<JavaExec>("runS04") {
+    group = "application"
+    description = "Run s04: Hooks"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.imzdong.agent.S04Hooks")
+    standardInput = System.`in`
+}
+
 tasks.test {
     useJUnitPlatform()
 }

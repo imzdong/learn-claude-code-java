@@ -47,7 +47,10 @@ bin/
 .env.*
 !.env.example
 
+### 运行时生成的压缩产物（s08） ###
+.transcripts/
+.task_outputs/
+
 ### 本地学习草稿（含真实密钥的日志 / 未定稿的笔记，不提交） ###
 lessons/s01/log.txt
 lessons/s01/learn-context.md
-lessons/s07/learn-skill.md

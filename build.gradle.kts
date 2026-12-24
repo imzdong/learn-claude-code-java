@@ -78,6 +78,14 @@ tasks.register<JavaExec>("runS07") {
     standardInput = System.`in`
 }
 
+tasks.register<JavaExec>("runS08") {
+    group = "application"
+    description = "Run s08: Context Compact"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.imzdong.agent.S08ContextCompact")
+    standardInput = System.`in`
+}
+
 tasks.test {
     useJUnitPlatform()
 }

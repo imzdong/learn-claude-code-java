@@ -70,6 +70,14 @@ tasks.register<JavaExec>("runS06") {
     standardInput = System.`in`
 }
 
+tasks.register<JavaExec>("runS07") {
+    group = "application"
+    description = "Run s07: Skill Loading"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.imzdong.agent.S07SkillLoading")
+    standardInput = System.`in`
+}
+
 tasks.test {
     useJUnitPlatform()
 }

@@ -21,14 +21,19 @@
 │   ├── S03Permission.java      # s03：三道权限关卡
 │   ├── S04Hooks.java           # s04：四个点位的钩子系统
 │   ├── S05TodoWrite.java       # s05：todo_write 与提醒计数
-│   └── S06Subagent.java        # s06：task 工具与独立子循环
+│   ├── S06Subagent.java        # s06：task 工具与独立子循环
+│   └── S07SkillLoading.java    # s07：技能目录与按需加载
 ├── lessons/
 │   ├── s01/README.md           # 课程一说明
 │   ├── s02/README.md           # 课程二说明
 │   ├── s03/README.md           # 课程三说明
 │   ├── s04/README.md           # 课程四说明
 │   ├── s05/README.md           # 课程五说明
-│   └── s06/README.md           # 课程六说明
+│   ├── s06/README.md           # 课程六说明
+│   └── s07/README.md           # 课程七说明
+├── skills/
+│   ├── code-review/SKILL.md    # 示例技能：代码审查
+│   └── pdf/SKILL.md            # 示例技能：PDF 处理
 ├── build.gradle.kts
 ├── settings.gradle.kts
 ├── agent.md                    # 项目强制规则（依赖安全、提交前敏感信息检查）
@@ -47,6 +52,7 @@ cp .env.example .env         # 然后编辑 .env，填入真实 key
 ./gradlew runS04             # s04 交互式：s04 >> 输入问题，q 退出（钩子系统）
 ./gradlew runS05             # s05 交互式：s05 >> 输入问题，q 退出（任务列表）
 ./gradlew runS06             # s06 交互式：s06 >> 输入问题，q 退出（子 agent）
+./gradlew runS07             # s07 交互式：s07 >> 输入问题，q 退出（技能加载）
 # 一次性模式：./gradlew run --args="..." 或 ./gradlew runS02 --args="..."
 ```
 
@@ -76,6 +82,7 @@ cp .env.example .env         # 然后编辑 .env，填入真实 key
 - [s04 — Hooks（四个点位的钩子系统）](lessons/s04/README.md)
 - [s05 — TodoWrite（任务列表与提醒计数）](lessons/s05/README.md)
 - [s06 — Subagent（task 工具与独立子循环）](lessons/s06/README.md)
+- [s07 — Skill Loading（技能目录与按需加载）](lessons/s07/README.md)
 
 后续课程会按同样方式追加：每节课一个独立 Java 文件 + 一个独立 README + 一个独立提交。
 
